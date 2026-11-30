@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Official Diagnosis Certificate | Larsonism.net</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
@@ -20,10 +20,20 @@
     </div>
   </header>
 
+  <div class="ticker-bar">
+    🎓 <strong>Official Paperwork Desk:</strong> Switch between a full Diagnosis Certificate or a quick Doctor's Excuse Note.
+  </div>
+
   <main>
     <div class="card no-print">
-      <h2>Official Larsonism Certificate Generator</h2>
-      <p style="margin-bottom: 1rem; color: var(--muted);">Customize your diagnosis below, then download it as an image or print it out.</p>
+      <h2>Larsonism Paperwork Generator</h2>
+      <p style="margin-bottom: 1rem; color: var(--muted);">Customize your document below, then save it as a PNG image or print/PDF.</p>
+
+      <div class="filter-bar" style="margin-bottom: 1.1rem;">
+        <button type="button" class="tab-btn active" id="tabCert" onclick="setDocMode('certificate')">📜 Certificate of Diagnosis</button>
+        <button type="button" class="tab-btn" id="tabExcuse" onclick="setDocMode('excuse')">🩺 Doctor's Excuse Note</button>
+      </div>
+
       <div class="grid" style="margin-bottom: 1rem;">
         <div class="form-group">
           <label for="recipientInput">Patient Full Name</label>
@@ -47,27 +57,28 @@
           </select>
         </div>
       </div>
-      <button type="button" class="btn" onclick="updateCertificate()">Update Certificate ✨</button>
-      <button type="button" class="btn btn-accent" onclick="downloadCertImage()" style="margin-left: 0.5rem;">Save as PNG 📸</button>
+
+      <button type="button" class="btn" onclick="updateDocument()">Update Document ✨</button>
+      <button type="button" class="btn btn-accent" onclick="downloadDocImage()" style="margin-left: 0.5rem;">Save as PNG 📸</button>
       <button type="button" class="btn" onclick="window.print()" style="margin-left: 0.5rem;">Print / PDF 🖨️</button>
     </div>
 
-    <!-- Printable / Downloadable Certificate -->
+    <!-- Printable / Downloadable Document -->
     <div class="certificate-wrapper" id="certificate">
       <p style="letter-spacing: 2px; font-weight: bold; color: var(--muted); font-size: 0.9rem;">NATIONAL INSTITUTE OF LARSONISM STUDIES</p>
-      <h2>Certificate of Diagnosis</h2>
-      <p class="cert-subtitle">This official document hereby certifies that</p>
+      <h2 id="docHeading">Certificate of Diagnosis</h2>
+      <p class="cert-subtitle" id="docSubtitle">This official document hereby certifies that</p>
 
       <div class="cert-name" id="certNameDisplay">Alex Johnson</div>
 
-      <p class="cert-details">
+      <p class="cert-details" id="docBodyText">
         has been thoroughly evaluated and formally diagnosed with <strong id="certStageDisplay">Stage 3 — Peak Larsonism</strong>, presenting primarily with <strong id="certSymptomDisplay">Chronic Push/Pull Door Confusion</strong>. Please grant this individual extra patience, clear door signage, and reasonable comedic accommodations.
       </p>
 
       <div class="cert-footer">
         <div>
           <p style="font-weight: bold; margin-bottom: 0.2rem;" id="certDateDisplay"></p>
-          <div class="sig-line">Date of Diagnosis</div>
+          <div class="sig-line">Date Issued</div>
         </div>
         <div>
           <p style="font-style: italic; font-weight: bold; margin-bottom: 0.2rem;">Dr. B. Goofus, MD</p>
@@ -82,21 +93,46 @@
   </footer>
 
   <script>
-    function updateCertificate() {
+    let docMode = "certificate";
+
+    function setDocMode(mode) {
+      docMode = mode;
+      document.getElementById("tabCert").classList.toggle("active", mode === "certificate");
+      document.getElementById("tabExcuse").classList.toggle("active", mode === "excuse");
+      updateDocument();
+    }
+
+    function updateDocument() {
       const nameVal = document.getElementById("recipientInput").value.trim() || "Valued Patient";
       const stageVal = document.getElementById("stageInput").value;
       const symptomVal = document.getElementById("symptomInput").value;
 
       document.getElementById("certNameDisplay").textContent = nameVal;
-      document.getElementById("certStageDisplay").textContent = stageVal;
-      document.getElementById("certSymptomDisplay").textContent = symptomVal;
+
+      if (docMode === "certificate") {
+        document.getElementById("docHeading").textContent = "Certificate of Diagnosis";
+        document.getElementById("docSubtitle").textContent = "This official document hereby certifies that";
+        document.getElementById("docBodyText").innerHTML =
+          `has been thoroughly evaluated and formally diagnosed with <strong>${escapeText(stageVal)}</strong>, presenting primarily with <strong>${escapeText(symptomVal)}</strong>. Please grant this individual extra patience, clear door signage, and reasonable comedic accommodations.`;
+      } else {
+        document.getElementById("docHeading").textContent = "Official Doctor's Excuse Note";
+        document.getElementById("docSubtitle").textContent = "To Whom It May Concern regarding";
+        document.getElementById("docBodyText").innerHTML =
+          `is currently experiencing a flare-up classified as <strong>${escapeText(stageVal)}</strong> (notably <strong>${escapeText(symptomVal)}</strong>). Please excuse any temporary silliness, door-tugging, or delayed responses today.`;
+      }
     }
 
-    function downloadCertImage() {
+    function escapeText(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function downloadDocImage() {
       const certEl = document.getElementById("certificate");
       html2canvas(certEl, { scale: 2, backgroundColor: "#fffdf7" }).then(canvas => {
         const link = document.createElement("a");
-        link.download = "larsonism-certificate.png";
+        link.download = docMode === "excuse" ? "larsonism-excuse-note.png" : "larsonism-certificate.png";
         link.href = canvas.toDataURL("image/png");
         link.click();
       });
@@ -108,18 +144,22 @@
       year: "numeric"
     });
 
-    // Auto-fill if arriving from the index.html Symptom Quiz
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has("name")) {
       document.getElementById("recipientInput").value = urlParams.get("name");
     }
     if (urlParams.has("stage")) {
-      document.getElementById("stageInput").value = urlParams.get("stage");
+      const stageSelect = document.getElementById("stageInput");
+      const matched = Array.from(stageSelect.options).find(opt => opt.value === urlParams.get("stage"));
+      if (matched) stageSelect.value = matched.value;
     }
     if (urlParams.has("symptom")) {
-      document.getElementById("symptomInput").value = urlParams.get("symptom");
+      const symSelect = document.getElementById("symptomInput");
+      const matchedSym = Array.from(symSelect.options).find(opt => opt.value === urlParams.get("symptom"));
+      if (matchedSym) symSelect.value = matchedSym.value;
     }
-    updateCertificate();
+
+    updateDocument();
   </script>
 
 </body>
