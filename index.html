@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Larsonism Research Institute | Home</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
   <header>
     <div class="nav-container">
-      <a href="index.html" class="logo">Larsonism.net <span>Official Portal</span></a>
+      <a href="index.html" class="logo">Larsonism.net <span>Chill Portal</span></a>
       <nav>
         <a href="index.html" class="active">Overview</a>
         <a href="testimonials.html">Testimonials</a>
@@ -60,7 +60,7 @@
           There is no known cure. Doctors recommend deep breaths, snack breaks, and embracing the bit.
         </p>
         <p>
-          Need a hall pass for your latest goofy moment? Generate an official certificate below.
+          Need a hall pass or certificate for your latest goofy moment? Generate one in seconds.
         </p>
         <br>
         <a href="certificate.html" class="btn">Get Certified 🎓</a>
@@ -70,7 +70,7 @@
     <!-- Interactive Symptom Quiz -->
     <section class="card" id="quizSection">
       <h2>🩺 Do You Have Larsonism? (Quick Quiz)</h2>
-      <p style="margin-bottom: 1rem;">Answer 5 quick questions to calculate your official silliness diagnosis.</p>
+      <p style="margin-bottom: 1rem;">Answer 5 quick questions to calculate your official silliness score and pre-fill your certificate.</p>
 
       <form id="larsonQuiz">
         <div class="form-group">
@@ -110,7 +110,7 @@
           <div class="quiz-options">
             <label><input type="radio" name="q4" value="0" required> Politely let them know it's not my birthday.</label>
             <label><input type="radio" name="q4" value="1"> Say "Thanks!" and walk away fast out of panic.</label>
-            <label><input type="radio" name="q4" value="2"> Say "Happy Birthday to you too!" and immediately replay it in my head for 3 years.</label>
+            <label><input type="radio" name="q4" value="2"> Say "Happy Birthday to you too!" and replay it in my head for 3 years.</label>
           </div>
         </div>
 
@@ -127,7 +127,10 @@
       </form>
 
       <div class="quiz-result-box" id="quizResult">
-        <h3 id="resultTitle" style="color: var(--primary); margin-bottom: 0.4rem;"></h3>
+        <h3 id="resultTitle" style="color: var(--primary); margin-bottom: 0.35rem;"></h3>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
         <p id="resultDesc" style="margin-bottom: 1rem;"></p>
         <a id="claimCertLink" href="certificate.html" class="btn">Claim My Official Certificate 📜</a>
       </div>
@@ -136,7 +139,7 @@
     <!-- Goofy Soundboard + Custom Sound Maker -->
     <section class="card" id="soundboardSection">
       <h2>🔊 Official Larsonism Soundboard &amp; Custom Sound Maker</h2>
-      <p>Tap any button below when a friend has a Larsonism moment—or design and add your own goofy synth sound effect!</p>
+      <p>Tap any button below for instant goofy sound effects—or build and save your own custom buttons right on the board.</p>
 
       <div class="sound-grid" id="soundGrid">
         <button type="button" class="sound-btn" onclick="playPreset('boing')">🦘 Cartoon Boing</button>
@@ -149,7 +152,7 @@
 
       <div class="maker-panel">
         <h3>🎛️ Custom Sound Button Maker</h3>
-        <p style="font-size: 1.05rem; color: var(--muted);">Dial in your own pitch, wobble, and wave shape, preview it, and add it to the board.</p>
+        <p style="font-size: 1.05rem; color: var(--muted);">Dial in your pitch, wobble, and wave shape, preview it, and add it to the board.</p>
 
         <div class="maker-controls">
           <div class="form-group">
@@ -185,6 +188,7 @@
 
         <button type="button" class="btn" onclick="previewCustomSound()">▶️ Test Sound</button>
         <button type="button" class="btn btn-accent" onclick="addCustomSound()" style="margin-left: 0.5rem;">➕ Add to Soundboard</button>
+        <button type="button" class="btn btn-ghost" onclick="clearCustomSounds()" style="margin-left: 0.5rem;">🗑️ Reset Custom</button>
       </div>
     </section>
   </main>
@@ -204,21 +208,23 @@
         if (picked) score += parseInt(picked.value, 10);
       }
 
+      const percent = Math.round((score / 10) * 100);
       let stage = "Stage 1 — Mild";
       let symptom = "Occasional Refrigerator Staring";
-      let summary = `Score: ${score}/10. You exhibit mild Larsonism—mostly harmless, slightly spacey, and prone to waving at strangers.`;
+      let summary = `Score: ${score}/10 (${percent}% silliness). You exhibit mild Larsonism—mostly harmless, slightly spacey, and prone to waving at strangers.`;
 
       if (score >= 4 && score <= 7) {
         stage = "Stage 2 — Moderate";
         symptom = "Chronic Push/Pull Door Confusion";
-        summary = `Score: ${score}/10. Classic Moderate Larsonism! You regularly say "You too" to service workers and misplace items you are actively holding.`;
+        summary = `Score: ${score}/10 (${percent}% silliness). Classic Moderate Larsonism! You regularly say "You too" to service workers and misplace items you are actively holding.`;
       } else if (score >= 8) {
         stage = "Stage 3 — Peak Larsonism";
         symptom = "Terminal Goofiness & Zero Spatial Awareness";
-        summary = `Score: ${score}/10. Extraordinary! You are operating at Peak Larsonism. Please download your certificate immediately for public safety.`;
+        summary = `Score: ${score}/10 (${percent}% silliness). Extraordinary! You are operating at Peak Larsonism. Claim your certificate immediately for public safety.`;
       }
 
       document.getElementById("resultTitle").textContent = `${name}: ${stage}`;
+      document.getElementById("meterFill").style.width = `${percent}%`;
       document.getElementById("resultDesc").textContent = summary;
 
       const params = new URLSearchParams({
@@ -341,6 +347,11 @@
       localStorage.setItem(CUSTOM_SOUNDS_KEY, JSON.stringify(saved));
       renderCustomButtons();
       document.getElementById("customSoundName").value = "";
+    }
+
+    function clearCustomSounds() {
+      localStorage.removeItem(CUSTOM_SOUNDS_KEY);
+      renderCustomButtons();
     }
 
     renderCustomButtons();
