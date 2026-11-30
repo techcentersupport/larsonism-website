@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History of Larsonism (1842–Present) | Larsonism.net</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
 
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Larsonism.net <span>Chill Portal</span></a>
+      <nav>
+        <a href="index.html">Overview</a>
+        <a href="history.html" class="active">History</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="certificate.html">Get Certified</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ticker-bar">
+    📜 <strong>Historical Archive:</strong> Tracing over 180 years of documented door-tugging, pocket-patting, and brain-freeze moments.
+  </div>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Medical Folklore &amp; Archives • Est. 1842</span>
+      <h1>The History of Larsonism</h1>
+      <p>
+        Long before modern sliding doors and self-checkout scanners existed, 19th-century physicians were already baffled by citizens walking briskly into parlors and forgetting why they entered. Explore the official timeline below.
+      </p>
+    </section>
+
+    <div class="filter-bar" id="eraFilter">
+      <button type="button" class="filter-btn active" data-era="all">All Eras (1842–2026)</button>
+      <button type="button" class="filter-btn" data-era="1800s">1800s Pioneers</button>
+      <button type="button" class="filter-btn" data-era="1900s">1900s Industrial Goof</button>
+      <button type="button" class="filter-btn" data-era="modern">Modern Digital Era</button>
+    </div>
+
+    <div class="timeline" id="historyTimeline">
+      <article class="timeline-item" data-era="1800s">
+        <span class="timeline-year">1842 • Patient Zero</span>
+        <h3>Barnaby Larson &amp; The Saloon Swinging Door Incident</h3>
+        <p>
+          In the autumn of 1842, frontier blacksmith <strong>Barnaby Larson</strong> spent twelve documented minutes attempting to pull open a two-way swinging saloon door in rural Missouri while townsfolk walked effortlessly past him. Local apothecary Dr. Ezra Crumble coined the term <em>"Larson's Vapors"</em> in his ledger that same evening.
+        </p>
+        <div class="archive-note">
+          <strong>Ledger Excerpt:</strong> "Subject remained cheerful throughout, tipping his hat to a hitching post upon departure."
+        </div>
+      </article>
+
+      <article class="timeline-item" data-era="1800s">
+        <span class="timeline-year">1876 • Victorian Outbreak</span>
+        <h3>The Great Spectacles-on-Forehead Panic</h3>
+        <p>
+          During the 1876 Centennial Exposition, dozens of attendees reported their reading spectacles stolen, only for constables to discover the glasses resting squarely on the victims' own foreheads. Medical journals officially renamed the condition <strong>Larsonism</strong> in honor of its earliest documented pioneer.
+        </p>
+        <div class="archive-note">
+          <strong>Primary Remedy (1876):</strong> A brisk pat on the back and a cup of lukewarm chamomile tea.
+        </div>
+      </article>
+
+      <article class="timeline-item" data-era="1800s">
+        <span class="timeline-year">1894 • Acoustic Discovery</span>
+        <h3>Invention of the "Courtesy Wave-Back"</h3>
+        <p>
+          Railroad telegrapher Clara Finch recorded the first clinical case of <em>Phantom Wave Syndrome</em> after waving enthusiastically at a train conductor who was actually signaling a brakeman forty yards behind her. To recover, she pretended to swat at an invisible horsefly for three blocks.
+        </p>
+      </article>
+
+      <article class="timeline-item" data-era="1900s">
+        <span class="timeline-year">1928 • Household Hazard</span>
+        <h3>The Icebox Staring Epidemic</h3>
+        <p>
+          Following the mass adoption of home refrigerators, researchers noted a 400% spike in citizens opening the icebox door, staring silently at a jar of pickles for four minutes, closing the door, and immediately reopening it to check if new food had spawned.
+        </p>
+      </article>
+
+      <article class="timeline-item" data-era="1900s">
+        <span class="timeline-year">1974 • Drive-Thru Breakthrough</span>
+        <h3>First Recorded "You Too" Event</h3>
+        <p>
+          In July 1974, a drive-thru cashier told a motorist to <em>"Enjoy your burger and fries,"</em> prompting the historic reply: <em>"Thanks, you too!"</em> The motorist reportedly drove three miles past their exit in quiet reflection.
+        </p>
+      </article>
+
+      <article class="timeline-item" data-era="modern">
+        <span class="timeline-year">2009 • Pocket-Tech Era</span>
+        <h3>Key Fob vs. Front Door Deadbolt</h3>
+        <p>
+          With the rise of keyless car remotes, clinicians observed thousands of Stage 2 patients standing on their own front porches repeatedly clicking the <em>Unlock</em> button on their car keys at their wooden house door and wondering why the porch light didn't flash.
+        </p>
+      </article>
+
+      <article class="timeline-item" data-era="modern">
+        <span class="timeline-year">2026 • Global Registry</span>
+        <h3>Launch of Larsonism.net</h3>
+        <p>
+          The National Institute of Larsonism Studies opened its digital doors to provide public self-assessments, goofy soundboard therapy, live patient case logs, and printable certificates for individuals navigating daily life with Stage 1–3 Larsonism.
+        </p>
+      </article>
+    </div>
+
+    <div class="card" style="text-align: center;">
+      <h3>Think You're Part of History?</h3>
+      <p style="margin-bottom: 1rem;">Log your own goofy incident in the live patient registry or claim your official diagnosis certificate.</p>
+      <a href="testimonials.html" class="btn btn-accent">Add Your Story 📢</a>
+      <a href="certificate.html" class="btn" style="margin-left: 0.5rem;">Get Certified 📜</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 National Institute of Larsonism Studies. Relaxed, goofy, and 100% satirical.
+  </footer>
+
+  <script>
+    document.getElementById("eraFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      document.querySelectorAll("#eraFilter .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const selectedEra = btn.dataset.era;
+      document.querySelectorAll(".timeline-item").forEach(item => {
+        if (selectedEra === "all" || item.dataset.era === selectedEra) {
+          item.style.display = "block";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
